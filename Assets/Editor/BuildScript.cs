@@ -68,24 +68,50 @@ public static class BuildScript
         EditorUserBuildSettings.buildAppBundle = false;
     }
 
-    public static void BuildAndroid()
+    static bool DoBuild(string apkPath)
     {
         CreateScene(false);
         ApplySettings();
 
-        Directory.CreateDirectory("build/Android");
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(apkPath)));
         var options = new BuildPlayerOptions
         {
             scenes = new[] { ScenePath },
-            locationPathName = "build/Android/unity-android.apk",
+            locationPathName = apkPath,
             target = BuildTarget.Android,
             options = BuildOptions.None
         };
 
         BuildReport report = BuildPipeline.BuildPlayer(options);
-        if (report.summary.result != BuildResult.Succeeded)
+        return report.summary.result == BuildResult.Succeeded;
+    }
+
+    // Меню в редакторе: Melon -> Build Android APK (собирает APK в выбранную папку)
+    [MenuItem("Melon/Build Android APK")]
+    public static void BuildApkFromMenu()
+    {
+        string path = EditorUtility.SaveFilePanel("Куда сохранить APK", "", "unity-android", "apk");
+        if (string.IsNullOrEmpty(path)) return;
+
+        bool ok = DoBuild(path);
+        if (ok)
         {
-            Debug.LogError("Build failed: " + report.summary.result);
+            EditorUtility.DisplayDialog("Готово", "APK собран:\n" + path, "OK");
+            EditorUtility.RevealInFinder(path);
+        }
+        else
+        {
+            EditorUtility.DisplayDialog("Ошибка", "Сборка не удалась. Смотри красные ошибки в окне Console.\n" +
+                "Проверь, что в Unity Hub установлен Android Build Support (с OpenJDK, SDK и NDK).", "OK");
+        }
+    }
+
+    // Для сборки через GitHub Actions (командная строка)
+    public static void BuildAndroid()
+    {
+        if (!DoBuild("build/Android/unity-android.apk"))
+        {
+            Debug.LogError("Build failed");
             EditorApplication.Exit(1);
         }
     }
