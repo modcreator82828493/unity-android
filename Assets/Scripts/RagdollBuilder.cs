@@ -10,6 +10,7 @@ public class RagdollBuilder : MonoBehaviour
     public bool autoEyes = true;  // глаза из шариков на голове
     public float totalMass = 70f;
     public float jointStiffness = 0f; // 0 = полностью "тряпичный"
+    public bool standing = true;      // мелон стоит на ногах
     public bool breakable = true;     // распадаться на куски от сильного удара
     public float breakForce = 6000f;  // меньше = ломается легче
     public float breakTorque = 6000f;
@@ -48,6 +49,13 @@ public class RagdollBuilder : MonoBehaviour
         float sum = 0;
         foreach (var rb in GetComponentsInChildren<Rigidbody>()) sum += rb.mass;
         foreach (var rb in GetComponentsInChildren<Rigidbody>()) rb.mass = rb.mass / sum * totalMass;
+
+        if (standing)
+        {
+            var sc = gameObject.AddComponent<StandController>();
+            sc.Init(transform.Find("Pelvis").GetComponent<Rigidbody>(),
+                    new List<Rigidbody>(GetComponentsInChildren<Rigidbody>()), totalMass);
+        }
     }
 
     // Глаза смотрят в сторону -Z (на камеру)

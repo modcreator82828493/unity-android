@@ -9,6 +9,7 @@ public class DragObject : MonoBehaviour
 
     Camera cam;
     Rigidbody grabbed;
+    StandController grabbedStand;
     Vector3 localPoint;
     float dist;
 
@@ -16,7 +17,7 @@ public class DragObject : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) && !RagdollSpawner.IsOverUI(Input.mousePosition))
+        if (Input.GetMouseButtonDown(0) && ItemSpawner.HandMode && !RagdollSpawner.IsOverUI(Input.mousePosition) && !ItemSpawner.IsOverUI(Input.mousePosition))
         {
             Ray r = cam.ScreenPointToRay(Input.mousePosition);
             if (Physics.Raycast(r, out RaycastHit hit, 100f))
@@ -26,6 +27,7 @@ public class DragObject : MonoBehaviour
                 {
                     localPoint = grabbed.transform.InverseTransformPoint(hit.point);
                     dist = hit.distance;
+                    grabbedStand = grabbed.GetComponentInParent<StandController>();
                 }
             }
         }
@@ -35,6 +37,7 @@ public class DragObject : MonoBehaviour
     void FixedUpdate()
     {
         if (grabbed == null) return;
+        if (grabbedStand != null) grabbedStand.Limp(0.6f); // пока держим, мелон обмякает
         Vector3 target = cam.ScreenPointToRay(Input.mousePosition).GetPoint(dist);
         Vector3 grabWorld = grabbed.transform.TransformPoint(localPoint);
         Vector3 f = (target - grabWorld) * spring - grabbed.GetPointVelocity(grabWorld) * damper;

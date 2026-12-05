@@ -9,6 +9,8 @@ public class JointBreakFx : MonoBehaviour
 
     void OnJointBreak(float breakForce)
     {
+        var sc = GetComponentInParent<StandController>();
+        if (sc != null) sc.Disable(); // сломанный мелон больше не встаёт
         for (int i = 0; i < pieces; i++)
         {
             var c = GameObject.CreatePrimitive(PrimitiveType.Cube);

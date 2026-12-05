@@ -33,6 +33,8 @@ public static class BuildScript
 
         new GameObject("Map").AddComponent<MapCube>();
 
+        new GameObject("Items").AddComponent<ItemSpawner>();
+
         var spawner = new GameObject("Spawner").AddComponent<RagdollSpawner>();
         spawner.skinTexture = LoadSkin();
 
