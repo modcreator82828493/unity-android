@@ -105,14 +105,4 @@ public static class BuildScript
                 "Проверь, что в Unity Hub установлен Android Build Support (с OpenJDK, SDK и NDK).", "OK");
         }
     }
-
-    // Для сборки через GitHub Actions (командная строка)
-    public static void BuildAndroid()
-    {
-        if (!DoBuild("build/Android/unity-android.apk"))
-        {
-            Debug.LogError("Build failed");
-            EditorApplication.Exit(1);
-        }
-    }
 }
