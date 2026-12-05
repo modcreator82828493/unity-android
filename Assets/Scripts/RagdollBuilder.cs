@@ -28,7 +28,7 @@ public class RagdollBuilder : MonoBehaviour
 
         Rigidbody pelvis = Box("Pelvis", o + new Vector3(0, 1.0f, 0), new Vector3(0.34f, 0.2f, 0.2f), null, 0.2f);
         Rigidbody torso  = Box("Torso",  o + new Vector3(0, 1.32f, 0), new Vector3(0.38f, 0.45f, 0.22f), pelvis, 0.35f, new Vector3(0, -0.5f, 0), -20, 20, 30, 15);
-        Rigidbody head   = Ball("Head",  o + new Vector3(0, 1.75f, 0), 0.26f, torso, 0.08f, new Vector3(0, -0.9f, 0));
+        Rigidbody head   = Ball("Head",  o + new Vector3(0, 1.69f, 0), 0.28f, torso, 0.08f, new Vector3(0, -0.5f, 0));
         if (autoEyes) AddEyes(head.transform);
 
         for (int s = -1; s <= 1; s += 2) // -1 левая, 1 правая
@@ -63,20 +63,20 @@ public class RagdollBuilder : MonoBehaviour
     {
         for (int side = -1; side <= 1; side += 2)
         {
-            var eye = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            var eye = GameObject.CreatePrimitive(PrimitiveType.Cube);
             DestroyImmediate(eye.GetComponent<Collider>());
             eye.name = "Eye";
             eye.transform.SetParent(head, false);
-            eye.transform.localPosition = new Vector3(0.2f * side, 0.1f, -0.42f);
-            eye.transform.localScale = Vector3.one * 0.3f;
+            eye.transform.localPosition = new Vector3(0.22f * side, 0.1f, -0.5f);
+            eye.transform.localScale = new Vector3(0.26f, 0.26f, 0.08f);
             eye.GetComponent<Renderer>().material.color = Color.white;
 
-            var pupil = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            var pupil = GameObject.CreatePrimitive(PrimitiveType.Cube);
             DestroyImmediate(pupil.GetComponent<Collider>());
             pupil.name = "Pupil";
             pupil.transform.SetParent(eye.transform, false);
-            pupil.transform.localPosition = new Vector3(0f, 0f, -0.4f);
-            pupil.transform.localScale = Vector3.one * 0.5f;
+            pupil.transform.localPosition = new Vector3(0f, 0f, -0.6f);
+            pupil.transform.localScale = new Vector3(0.5f, 0.5f, 0.6f);
             pupil.GetComponent<Renderer>().material.color = Color.black;
         }
     }
@@ -93,7 +93,7 @@ public class RagdollBuilder : MonoBehaviour
 
     Rigidbody Ball(string n, Vector3 pos, float d, Rigidbody parent, float mass, Vector3 anchor)
     {
-        var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        var go = GameObject.CreatePrimitive(PrimitiveType.Cube); // квадратная голова
         go.transform.localScale = Vector3.one * d;
         return Finish(go, n, pos, parent, mass, anchor, -40, 40, 40, 30);
     }
@@ -102,10 +102,10 @@ public class RagdollBuilder : MonoBehaviour
     Rigidbody Limb(string n, Vector3 top, float length, float radius, Rigidbody parent, float mass,
                    float twistLow, float twistHigh, float sw1, float sw2)
     {
-        var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-        go.transform.localScale = new Vector3(radius * 2, length / 2f, radius * 2);
+        var go = GameObject.CreatePrimitive(PrimitiveType.Cube); // квадратные руки и ноги
+        go.transform.localScale = new Vector3(radius * 2.2f, length, radius * 2.2f);
         Vector3 center = top + Vector3.down * (length / 2f);
-        return Finish(go, n, center, parent, mass, new Vector3(0, 1f, 0), twistLow, twistHigh, sw1, sw2);
+        return Finish(go, n, center, parent, mass, new Vector3(0, 0.5f, 0), twistLow, twistHigh, sw1, sw2);
     }
 
     Rigidbody Finish(GameObject go, string n, Vector3 pos, Rigidbody parent, float mass,

@@ -6,7 +6,7 @@ using UnityEngine;
 // Если сломался хоть один сустав, мелон больше не встаёт.
 public class StandController : MonoBehaviour
 {
-    public float hoverHeight = 0.96f;     // высота таза над землёй
+    public float hoverHeight = 0.9f;      // высота таза над землёй
     public float hoverSpring = 40f;
     public float hoverDamping = 8f;
     public float maxLift = 30f;
