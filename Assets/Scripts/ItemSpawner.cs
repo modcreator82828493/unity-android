@@ -28,11 +28,11 @@ public class ItemSpawner : MonoBehaviour
     {
         HandMode = selected == 0;
         if (selected == 0) return;
-        if (!Input.GetMouseButtonDown(0) || IsOverUI(Input.mousePosition)) return;
-        if (RagdollSpawner.IsOverUI(Input.mousePosition)) return;
+        if (!InputCompat.PrimaryDown || IsOverUI(InputCompat.PointerPos)) return;
+        if (RagdollSpawner.IsOverUI(InputCompat.PointerPos)) return;
 
         var cam = Camera.main;
-        Ray r = cam.ScreenPointToRay(Input.mousePosition);
+        Ray r = cam.ScreenPointToRay(InputCompat.PointerPos);
         Vector3 p = Physics.Raycast(r, out RaycastHit hit, 100f) ? hit.point : r.GetPoint(8f);
         Spawn(selected, p + Vector3.up * 2f);
     }
@@ -166,7 +166,7 @@ public class FlashFx : MonoBehaviour
 public class Balloon : MonoBehaviour
 {
     Rigidbody rb;
-    void Start() { rb = GetComponent<Rigidbody>(); rb.drag = 1.5f; }
+    void Start() { rb = GetComponent<Rigidbody>(); rb.linearDamping = 1.5f; }
     void FixedUpdate()
     {
         rb.AddForce(Vector3.up * rb.mass * 9.81f * 1.6f);

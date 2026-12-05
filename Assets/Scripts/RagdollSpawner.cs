@@ -21,7 +21,7 @@ public class RagdollSpawner : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space)) Spawn();
+        if (InputCompat.SpacePressed) Spawn();
     }
 
     public GameObject Spawn()
@@ -46,7 +46,7 @@ public class RagdollSpawner : MonoBehaviour
 
     static float UiScale() { return Mathf.Max(1f, Screen.height / 540f); }
 
-    // true, если точка экрана (Input.mousePosition) попала на кнопку
+    // true, если точка экрана (InputCompat.PointerPos) попала на кнопку
     public static bool IsOverUI(Vector2 screenPos)
     {
         float s = UiScale();

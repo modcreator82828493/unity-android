@@ -40,7 +40,7 @@ public class StandController : MonoBehaviour
         float height;
         if (!GroundHeight(out height) || height > hoverHeight + 0.8f) return; // в воздухе не работает
 
-        float accel = hoverSpring * (hoverHeight - height) - hoverDamping * pelvis.velocity.y;
+        float accel = hoverSpring * (hoverHeight - height) - hoverDamping * pelvis.linearVelocity.y;
         accel = Mathf.Clamp(accel + 9.81f, 0f, maxLift);
         pelvis.AddForce(Vector3.up * accel * totalMass, ForceMode.Force);
 

@@ -122,8 +122,8 @@ public class RagdollBuilder : MonoBehaviour
 
         var rb = go.AddComponent<Rigidbody>();
         rb.mass = mass;
-        rb.angularDrag = 0.4f;
-        rb.drag = 0.05f;
+        rb.angularDamping = 0.4f;
+        rb.linearDamping = 0.05f;
         rb.solverIterations = 20;
         rb.solverVelocityIterations = 10;
         rb.interpolation = RigidbodyInterpolation.Interpolate;

@@ -20,7 +20,7 @@ public class JointBreakFx : MonoBehaviour
             c.GetComponent<Renderer>().material.color = color;
             var rb = c.AddComponent<Rigidbody>();
             rb.mass = 0.05f;
-            rb.velocity = Random.insideUnitSphere * 3f;
+            rb.linearVelocity = Random.insideUnitSphere * 3f;
             Destroy(c, 3f);
         }
     }

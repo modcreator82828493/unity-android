@@ -17,9 +17,9 @@ public class DragObject : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) && ItemSpawner.HandMode && !RagdollSpawner.IsOverUI(Input.mousePosition) && !ItemSpawner.IsOverUI(Input.mousePosition))
+        if (InputCompat.PrimaryDown && ItemSpawner.HandMode && !RagdollSpawner.IsOverUI(InputCompat.PointerPos) && !ItemSpawner.IsOverUI(InputCompat.PointerPos))
         {
-            Ray r = cam.ScreenPointToRay(Input.mousePosition);
+            Ray r = cam.ScreenPointToRay(InputCompat.PointerPos);
             if (Physics.Raycast(r, out RaycastHit hit, 100f))
             {
                 grabbed = hit.rigidbody;
@@ -31,14 +31,14 @@ public class DragObject : MonoBehaviour
                 }
             }
         }
-        if (Input.GetMouseButtonUp(0)) grabbed = null;
+        if (InputCompat.PrimaryUp) grabbed = null;
     }
 
     void FixedUpdate()
     {
         if (grabbed == null) return;
         if (grabbedStand != null) grabbedStand.Limp(0.6f); // пока держим, мелон обмякает
-        Vector3 target = cam.ScreenPointToRay(Input.mousePosition).GetPoint(dist);
+        Vector3 target = cam.ScreenPointToRay(InputCompat.PointerPos).GetPoint(dist);
         Vector3 grabWorld = grabbed.transform.TransformPoint(localPoint);
         Vector3 f = (target - grabWorld) * spring - grabbed.GetPointVelocity(grabWorld) * damper;
         f = Vector3.ClampMagnitude(f, maxForce);

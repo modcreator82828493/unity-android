@@ -1,17 +1,24 @@
-# unity android
+# unity android (Unity 6.3)
 
-Android-проект на Unity 2022.3: ragdoll-песочница в стиле Melon Playground (большой куб-карта, человечек-ragdoll, перетаскивание касанием).
-Текстура человечка: поле `Skin Texture` в `RagdollBuilder`.
+Ragdoll-песочница в стиле Melon Playground: квадратные мелоны, которые стоят, ломаются от ударов,
+меню из 9 предметов (шар, ящик, бочка, наковальня, доска, бомба, шина, шарик, арбуз).
+
+## Как открыть на ПК
+1. В Unity Hub: Add -> Add project from disk -> выбери папку `unity-android`.
+2. Версия редактора: Unity 6.3 LTS (6000.3.x). Если Hub предложит другую 6000.3, соглашайся.
+3. Дождись импорта (подтянется пакет Input System).
+4. Меню сверху: **Melon -> Create Demo Scene**. Сцена соберётся сама и откроется.
+5. Нажми Play.
+
+Управление: HAND - таскать мышью, остальные кнопки внизу - выбрать предмет и кликнуть по карте.
+NEW - новый мелон (на ПК ещё Space), CLEAR - убрать всех.
+
+## Настройки
+- `Spawner` -> Ragdoll Spawner: Break Force / Break Torque (прочность суставов), Skin Texture.
+- `StandController`: Impact Limit (с какой силы удара мелон обмякает), Limp Time.
+- `Bomb`: Power и Radius взрыва.
 
 ## Сборка APK через GitHub Actions
-1. Залей проект в репозиторий GitHub.
-2. В Settings → Secrets and variables → Actions добавь секреты:
-   - `UNITY_LICENSE` (содержимое .ulf файла лицензии)
-   - `UNITY_EMAIL`
-   - `UNITY_PASSWORD`
-   Как получить лицензию: https://game.ci/docs/github/activation
-3. Запусти Actions → Build Android → Run workflow.
-4. APK скачай из Artifacts (`unity-android-apk`).
-
-Сцена и настройки Android создаются автоматически скриптом `Assets/Editor/BuildScript.cs`.
-Открывать в Unity Hub можно версией 2022.3.45f1.
+Нужны секреты `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`
+(https://game.ci/docs/github/activation). Запусти Actions -> Build Android -> Run workflow.
+APK будет в Artifacts. Версия Unity берётся из ProjectSettings/ProjectVersion.txt.

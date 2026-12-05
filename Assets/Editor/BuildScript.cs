@@ -25,9 +25,17 @@ public static class BuildScript
         return AssetDatabase.LoadAssetAtPath<Texture2D>(SkinPath);
     }
 
-    static void CreateSceneIfMissing()
+    // Меню в редакторе: Melon -> Create Demo Scene (собирает готовую сцену одним кликом)
+    [MenuItem("Melon/Create Demo Scene")]
+    public static void CreateDemoScene()
     {
-        if (File.Exists(ScenePath)) return;
+        CreateScene(true);
+        EditorSceneManager.OpenScene(ScenePath);
+    }
+
+    static void CreateScene(bool overwrite)
+    {
+        if (!overwrite && File.Exists(ScenePath)) return;
         Directory.CreateDirectory("Assets/Scenes");
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
 
@@ -53,7 +61,7 @@ public static class BuildScript
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.unityandroid.app");
         PlayerSettings.bundleVersion = "1.0";
         PlayerSettings.Android.bundleVersionCode = 1;
-        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel22;
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel23;
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
@@ -62,7 +70,7 @@ public static class BuildScript
 
     public static void BuildAndroid()
     {
-        CreateSceneIfMissing();
+        CreateScene(false);
         ApplySettings();
 
         Directory.CreateDirectory("build/Android");
