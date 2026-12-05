@@ -10,6 +10,9 @@ public class RagdollBuilder : MonoBehaviour
     public bool autoEyes = true;  // глаза из шариков на голове
     public float totalMass = 70f;
     public float jointStiffness = 0f; // 0 = полностью "тряпичный"
+    public bool breakable = true;     // распадаться на куски от сильного удара
+    public float breakForce = 6000f;  // меньше = ломается легче
+    public float breakTorque = 6000f;
 
     readonly List<Collider> cols = new List<Collider>();
 
@@ -130,6 +133,12 @@ public class RagdollBuilder : MonoBehaviour
             j.highTwistLimit = new SoftJointLimit { limit = twistHigh };
             j.swing1Limit    = new SoftJointLimit { limit = sw1 };
             j.swing2Limit    = new SoftJointLimit { limit = sw2 };
+            if (breakable)
+            {
+                j.breakForce = breakForce;
+                j.breakTorque = breakTorque;
+                go.AddComponent<JointBreakFx>();
+            }
             if (jointStiffness > 0)
             {
                 j.twistLimitSpring = new SoftJointLimitSpring { spring = jointStiffness, damper = 5f };

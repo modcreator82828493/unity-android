@@ -33,10 +33,8 @@ public static class BuildScript
 
         new GameObject("Map").AddComponent<MapCube>();
 
-        var ragdoll = new GameObject("Ragdoll");
-        ragdoll.transform.position = new Vector3(0, 1f, 0);
-        var builder = ragdoll.AddComponent<RagdollBuilder>();
-        builder.skinTexture = LoadSkin();
+        var spawner = new GameObject("Spawner").AddComponent<RagdollSpawner>();
+        spawner.skinTexture = LoadSkin();
 
         var cam = Camera.main;
         cam.transform.position = new Vector3(0, 2.2f, -4.5f);

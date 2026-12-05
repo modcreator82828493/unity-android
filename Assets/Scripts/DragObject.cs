@@ -16,7 +16,7 @@ public class DragObject : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && !RagdollSpawner.IsOverUI(Input.mousePosition))
         {
             Ray r = cam.ScreenPointToRay(Input.mousePosition);
             if (Physics.Raycast(r, out RaycastHit hit, 100f))
