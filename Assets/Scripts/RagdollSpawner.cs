@@ -7,6 +7,8 @@ public class RagdollSpawner : MonoBehaviour
     public Texture2D skinTexture;
     public Texture2D headTexture;
     public bool spawnOnStart = true;
+    public float breakForce = 6000f;  // прочность суставов: меньше = ломается легче
+    public float breakTorque = 6000f;
     public float spawnHeight = 1.5f;
     public float spawnRange = 2f;
 
@@ -30,6 +32,8 @@ public class RagdollSpawner : MonoBehaviour
         var b = go.AddComponent<RagdollBuilder>();
         b.skinTexture = skinTexture;
         b.headTexture = headTexture;
+        b.breakForce = breakForce;
+        b.breakTorque = breakTorque;
         spawned.Add(go);
         return go;
     }
