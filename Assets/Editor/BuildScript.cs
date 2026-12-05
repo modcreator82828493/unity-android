@@ -15,10 +15,16 @@ public static class BuildScript
         Directory.CreateDirectory("Assets/Scenes");
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
 
-        var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        cube.name = "Cube";
-        cube.transform.position = new Vector3(0, 0, 5);
-        cube.AddComponent<Rotator>();
+        new GameObject("Map").AddComponent<MapCube>();
+
+        var ragdoll = new GameObject("Ragdoll");
+        ragdoll.transform.position = new Vector3(0, 1f, 0);
+        ragdoll.AddComponent<RagdollBuilder>();
+
+        var cam = Camera.main;
+        cam.transform.position = new Vector3(0, 2.2f, -4.5f);
+        cam.transform.LookAt(new Vector3(0, 1f, 0));
+        cam.gameObject.AddComponent<DragObject>();
 
         EditorSceneManager.SaveScene(scene, ScenePath);
     }

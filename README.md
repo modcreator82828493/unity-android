@@ -1,6 +1,7 @@
 # unity android
 
-Минимальный Android-проект на Unity 2022.3 (куб, который вращается; тап меняет цвет).
+Android-проект на Unity 2022.3: ragdoll-песочница в стиле Melon Playground (большой куб-карта, человечек-ragdoll, перетаскивание касанием).
+Текстура человечка: поле `Skin Texture` в `RagdollBuilder`.
 
 ## Сборка APK через GitHub Actions
 1. Залей проект в репозиторий GitHub.
