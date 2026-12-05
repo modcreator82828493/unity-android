@@ -40,6 +40,7 @@ public static class BuildScript
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
 
         new GameObject("Map").AddComponent<MapCube>();
+        new GameObject("Background").AddComponent<BackgroundScenery>();
 
         new GameObject("Items").AddComponent<ItemSpawner>();
 

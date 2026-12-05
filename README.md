@@ -17,6 +17,10 @@ NEW - новый мелон (на ПК ещё Space), CLEAR - убрать вс�
 2. Меню **Melon -> Build Android APK**, выбери куда сохранить.
 3. Первая сборка долгая, потом быстрее. APK кинь на телефон и установи.
 
+## Фон
+Скрипт `BackgroundScenery` (объект **Background**): небо, блочные горы, облака и солнце. Цвет неба и количество облаков меняются в Inspector.
+Если сцена уже была создана раньше, пересоздай её: **Melon -> Create Demo Scene**.
+
 ## Настройки
 - `Spawner` -> Ragdoll Spawner: Break Force / Break Torque (прочность суставов), Skin Texture.
 - `StandController`: Impact Limit (с какой силы удара мелон обмякает), Limp Time.
