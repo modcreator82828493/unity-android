@@ -8,6 +8,22 @@ using UnityEngine;
 public static class BuildScript
 {
     const string ScenePath = "Assets/Scenes/Main.unity";
+    const string SkinPath = "Assets/Textures/skin.png";
+
+    static Texture2D LoadSkin()
+    {
+        if (!File.Exists(SkinPath)) return null;
+        AssetDatabase.ImportAsset(SkinPath);
+        var imp = AssetImporter.GetAtPath(SkinPath) as TextureImporter;
+        if (imp != null)
+        {
+            imp.filterMode = FilterMode.Point;      // пиксельная текстура без размытия
+            imp.mipmapEnabled = false;
+            imp.textureCompression = TextureImporterCompression.Uncompressed;
+            imp.SaveAndReimport();
+        }
+        return AssetDatabase.LoadAssetAtPath<Texture2D>(SkinPath);
+    }
 
     static void CreateSceneIfMissing()
     {
@@ -19,7 +35,8 @@ public static class BuildScript
 
         var ragdoll = new GameObject("Ragdoll");
         ragdoll.transform.position = new Vector3(0, 1f, 0);
-        ragdoll.AddComponent<RagdollBuilder>();
+        var builder = ragdoll.AddComponent<RagdollBuilder>();
+        builder.skinTexture = LoadSkin();
 
         var cam = Camera.main;
         cam.transform.position = new Vector3(0, 2.2f, -4.5f);
