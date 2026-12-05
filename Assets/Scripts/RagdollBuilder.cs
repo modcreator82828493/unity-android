@@ -5,7 +5,9 @@ using UnityEngine;
 public class RagdollBuilder : MonoBehaviour
 {
     public Color skinColor = new Color(1f, 0.75f, 0.35f);
-    public Texture2D skinTexture; // сюда закинь текстуру человечка
+    public Texture2D skinTexture; // текстура тела (руки, ноги, торс)
+    public Texture2D headTexture; // текстура головы (необязательно)
+    public bool autoEyes = true;  // глаза из шариков на голове
     public float totalMass = 70f;
     public float jointStiffness = 0f; // 0 = полностью "тряпичный"
 
@@ -23,6 +25,7 @@ public class RagdollBuilder : MonoBehaviour
         Rigidbody pelvis = Box("Pelvis", o + new Vector3(0, 1.0f, 0), new Vector3(0.34f, 0.2f, 0.2f), null, 0.2f);
         Rigidbody torso  = Box("Torso",  o + new Vector3(0, 1.32f, 0), new Vector3(0.38f, 0.45f, 0.22f), pelvis, 0.35f, new Vector3(0, -0.5f, 0), -20, 20, 30, 15);
         Rigidbody head   = Ball("Head",  o + new Vector3(0, 1.75f, 0), 0.26f, torso, 0.08f, new Vector3(0, -0.9f, 0));
+        if (autoEyes) AddEyes(head.transform);
 
         for (int s = -1; s <= 1; s += 2) // -1 левая, 1 правая
         {
@@ -42,6 +45,29 @@ public class RagdollBuilder : MonoBehaviour
         float sum = 0;
         foreach (var rb in GetComponentsInChildren<Rigidbody>()) sum += rb.mass;
         foreach (var rb in GetComponentsInChildren<Rigidbody>()) rb.mass = rb.mass / sum * totalMass;
+    }
+
+    // Глаза смотрят в сторону -Z (на камеру)
+    void AddEyes(Transform head)
+    {
+        for (int side = -1; side <= 1; side += 2)
+        {
+            var eye = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            DestroyImmediate(eye.GetComponent<Collider>());
+            eye.name = "Eye";
+            eye.transform.SetParent(head, false);
+            eye.transform.localPosition = new Vector3(0.2f * side, 0.1f, -0.42f);
+            eye.transform.localScale = Vector3.one * 0.3f;
+            eye.GetComponent<Renderer>().material.color = Color.white;
+
+            var pupil = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            DestroyImmediate(pupil.GetComponent<Collider>());
+            pupil.name = "Pupil";
+            pupil.transform.SetParent(eye.transform, false);
+            pupil.transform.localPosition = new Vector3(0f, 0f, -0.4f);
+            pupil.transform.localScale = Vector3.one * 0.5f;
+            pupil.GetComponent<Renderer>().material.color = Color.black;
+        }
     }
 
     // --- Помощники ---
@@ -79,7 +105,8 @@ public class RagdollBuilder : MonoBehaviour
         go.transform.position = pos;
         var mat = go.GetComponent<Renderer>().material;
         mat.color = skinColor;
-        if (skinTexture != null) { mat.mainTexture = skinTexture; mat.color = Color.white; }
+        Texture2D tex = (n == "Head" && headTexture != null) ? headTexture : skinTexture;
+        if (tex != null) { mat.mainTexture = tex; mat.color = Color.white; }
         cols.Add(go.GetComponent<Collider>());
 
         var rb = go.AddComponent<Rigidbody>();
